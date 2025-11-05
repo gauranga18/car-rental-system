@@ -1,0 +1,341 @@
+# Car Rental System - Setup & Configuration Guide
+
+## Project Overview
+A modern, full-featured car rental system built with Laravel, featuring:
+- Modern, Dribbble-style UI with Tailwind CSS
+- GSAP animations and smooth transitions
+- Complete authentication system (Laravel Breeze)
+- Car browsing with advanced filters
+- Booking management system
+- Contact form functionality
+- Responsive design for all devices
+
+## Prerequisites
+- PHP 8.1 or higher
+- Composer
+- Node.js and NPM
+- XAMPP (for MySQL database)
+- Web browser
+
+## Current Setup
+The project is currently configured to use **SQLite** for ease of development.
+
+## Database Configuration
+
+### Option 1: Continue with SQLite (Current - No setup needed)
+The application is already configured and running with SQLite. No additional setup required.
+
+### Option 2: Switch to MySQL (Port 3307)
+If you want to use MySQL on port 3307 as originally requested:
+
+1. **Start XAMPP MySQL** on port 3307
+
+2. **Create the database:**
+   ```bash
+   mysql -u root -P 3307 -e "CREATE DATABASE car_rental;"
+   ```
+
+3. **Update .env file:**
+   Open `.env` and uncomment the MySQL configuration:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3307
+   DB_DATABASE=car_rental
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   
+   Comment out the SQLite line:
+   ```env
+   # DB_CONNECTION=sqlite
+   ```
+
+4. **Run migrations and seed:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+## Installation & Running
+
+### First Time Setup (if not already done)
+```bash
+# Install PHP dependencies
+composer install
+
+# Install Node dependencies
+npm install
+
+# Generate application key
+php artisan key:generate
+
+# Run migrations and seed database
+php artisan migrate:fresh --seed
+
+# Build assets
+npm run build
+```
+
+### Running the Application
+```bash
+# Start Laravel development server
+php artisan serve
+
+# In a separate terminal, if you need to make CSS/JS changes:
+npm run dev
+```
+
+The application will be available at: **http://127.0.0.1:8000**
+
+## Default Login Credentials
+- **Email:** test@example.com
+- **Password:** password
+
+## Features
+
+### 1. Landing Page
+- Hero section with gradient background and car image
+- Features showcase (Best Prices, Safe & Secure, 24/7 Support)
+- Featured cars display (6 latest available cars)
+- Call-to-action sections
+- Fully animated with GSAP
+
+### 2. Car Browsing (`/cars`)
+- Grid view of all available cars
+- Advanced filters:
+  - Fuel Type (Petrol, Diesel, Electric, Hybrid)
+  - Transmission (Automatic, Manual)
+  - Price Range (Min/Max)
+- Car details including:
+  - Brand and Model
+  - Price per day
+  - Seats, Transmission, Fuel Type, Year
+  - Availability status
+- Pagination support
+
+### 3. Car Details (`/cars/{id}`)
+- Full car specifications
+- Large car image
+- Detailed information grid
+- "Book Now" button (requires login)
+- Features list
+
+### 4. Authentication
+- **Login** (`/login`)
+- **Register** (`/register`)
+- Modern split-screen design
+- Password reset functionality
+- Email verification (optional)
+
+### 5. Booking System (`/bookings`)
+**Create Booking** (`/cars/{id}/book`)
+- Date picker for start and end dates
+- Automatic price calculation
+- Duration display
+- Terms and conditions checkbox
+
+**My Bookings** (`/bookings`)
+- List of all user bookings
+- Booking status (pending, confirmed, completed, cancelled)
+- Booking details
+- Total price
+
+**Booking Confirmation** (`/bookings/{id}`)
+- Complete booking summary
+- Car information
+- Rental period details
+- Payment summary
+- Important pickup information
+
+### 6. Contact Page (`/contact`)
+- Contact form with fields:
+  - Name
+  - Email
+  - Subject (optional)
+  - Message
+- Contact information display
+- Business hours
+- Social media links
+- Map placeholder
+
+## Database Structure
+
+### Cars Table
+- brand (string)
+- model (string)
+- image (string)
+- price_per_day (decimal)
+- fuel_type (enum: Petrol, Diesel, Electric, Hybrid)
+- transmission (enum: Manual, Automatic)
+- seats (integer)
+- year (year)
+- is_available (boolean)
+- description (text)
+
+### Bookings Table
+- user_id (foreign key)
+- car_id (foreign key)
+- start_date (date)
+- end_date (date)
+- days (integer)
+- total_price (decimal)
+- status (enum: pending, confirmed, completed, cancelled)
+
+### Contact Messages Table
+- name (string)
+- email (string)
+- subject (string, nullable)
+- message (text)
+- is_read (boolean)
+
+## Seeded Data
+The database is pre-populated with **12 cars**:
+1. Toyota Camry - $45/day
+2. Honda Civic - $40/day
+3. Tesla Model 3 - $95/day
+4. BMW X5 - $120/day
+5. Mercedes C-Class - $110/day
+6. Ford Mustang - $85/day
+7. Audi A4 - $75/day
+8. Hyundai Tucson - $55/day
+9. Mazda CX-5 - $60/day
+10. Volkswagen Golf - $50/day
+11. Nissan Altima - $42/day
+12. Chevrolet Equinox - $58/day
+
+## Car Images
+Currently using placeholder images from Unsplash.
+
+To add custom car images:
+1. Place images in `public/cars/` folder
+2. Update the image paths in:
+   - `home.blade.php`
+   - `cars/index.blade.php`
+   - `cars/show.blade.php`
+   - `bookings/*.blade.php`
+
+Recommended naming:
+- toyota-camry.jpg
+- honda-civic.jpg
+- tesla-model3.jpg
+- etc.
+
+## UI/UX Features
+
+### Design Elements
+- **Color Scheme:** Gradient from blue to purple with pink accents
+- **Typography:** Inter font family
+- **Rounded Elements:** Modern rounded corners (rounded-xl, rounded-2xl, rounded-full)
+- **Shadows:** Soft shadows with hover effects (shadow-lg, shadow-2xl)
+- **Transitions:** Smooth hover and scale effects
+
+### Animations (GSAP)
+- Fade-in animations on scroll
+- Slide-in from left/right
+- Smooth transitions
+- Hover scale effects
+
+### Responsive Breakpoints
+- Mobile: < 640px
+- Tablet: 640px - 1024px
+- Desktop: > 1024px
+
+## Routes
+```
+GET  /                      - Home page
+GET  /cars                  - Browse cars
+GET  /cars/{car}            - Car details
+GET  /contact               - Contact page
+POST /contact               - Submit contact form
+
+Auth Required:
+GET  /bookings              - My bookings
+GET  /cars/{car}/book       - Create booking form
+POST /cars/{car}/book       - Store booking
+GET  /bookings/{booking}    - Booking details
+GET  /dashboard             - User dashboard (redirects to bookings)
+GET  /profile               - User profile
+```
+
+## Customization
+
+### Change Colors
+Update Tailwind classes in views:
+- Primary: `blue-600`, `purple-600`
+- Accent: `pink-500`
+- Success: `green-500`
+- Error: `red-500`
+
+### Add More Cars
+```bash
+php artisan tinker
+```
+```php
+App\Models\Car::create([
+    'brand' => 'Toyota',
+    'model' => 'Corolla',
+    'image' => 'cars/toyota-corolla.jpg',
+    'price_per_day' => 35.00,
+    'fuel_type' => 'Petrol',
+    'transmission' => 'Automatic',
+    'seats' => 5,
+    'year' => 2024,
+    'is_available' => true,
+    'description' => 'Reliable and economical sedan.',
+]);
+```
+
+## Troubleshooting
+
+### Issue: CSS/JS not loading
+```bash
+npm run build
+php artisan optimize:clear
+```
+
+### Issue: Database errors
+```bash
+php artisan migrate:fresh --seed
+```
+
+### Issue: 404 errors
+```bash
+php artisan route:cache
+php artisan config:cache
+```
+
+### Issue: Permission errors (Linux/Mac)
+```bash
+chmod -R 775 storage bootstrap/cache
+```
+
+## Production Deployment
+
+### Before deploying:
+1. Set `APP_ENV=production` in `.env`
+2. Set `APP_DEBUG=false` in `.env`
+3. Run `php artisan config:cache`
+4. Run `php artisan route:cache`
+5. Run `php artisan view:cache`
+6. Run `npm run build`
+7. Configure proper database credentials
+8. Set up proper file storage (AWS S3, etc.) for car images
+9. Configure email settings for notifications
+10. Set up SSL certificate
+
+## Future Enhancements
+- Payment gateway integration (Stripe, PayPal)
+- Email notifications for bookings
+- Admin panel for managing cars and bookings
+- User reviews and ratings
+- Advanced search with location
+- Car comparison feature
+- Booking calendar view
+- PDF invoice generation
+- Multi-language support
+
+## Support
+For issues or questions, contact: info@carrental.com
+
+## License
+This project is open-source and available for educational purposes.

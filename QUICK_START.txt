@@ -1,0 +1,87 @@
+# Car Rental System - Quick Start Guide
+
+## 🚀 Quick Start
+
+1. **Open Terminal in project folder**
+   ```
+   cd C:\Users\param\OneDrive\Desktop\Saurav\car-rental-system
+   ```
+
+2. **Start the server**
+   ```
+   php artisan serve
+   ```
+
+3. **Open browser**
+   Navigate to: http://127.0.0.1:8000
+
+## 👤 Test Account
+- Email: test@example.com
+- Password: password
+
+## 📍 Main Pages
+- Home: http://127.0.0.1:8000
+- Browse Cars: http://127.0.0.1:8000/cars
+- Contact: http://127.0.0.1:8000/contact
+- Login: http://127.0.0.1:8000/login
+- Register: http://127.0.0.1:8000/register
+
+## 🎨 Features Implemented
+✅ Modern landing page with hero section
+✅ Car browsing with filters (fuel type, transmission, price)
+✅ Individual car details pages
+✅ User authentication (login/register)
+✅ Car booking system with date picker
+✅ My Bookings page
+✅ Contact form
+✅ Responsive design for mobile/tablet/desktop
+✅ GSAP animations
+✅ Tailwind CSS styling
+✅ 12 pre-seeded cars
+
+## 🗄️ Database
+Currently using SQLite (no setup needed)
+
+To switch to MySQL (port 3307):
+1. Start XAMPP MySQL on port 3307
+2. Edit .env file (instructions inside)
+3. Run: php artisan migrate:fresh --seed
+
+## 🔄 Common Commands
+
+**Reset database:**
+```
+php artisan migrate:fresh --seed
+```
+
+**Clear cache:**
+```
+php artisan optimize:clear
+```
+
+**Rebuild CSS/JS:**
+```
+npm run build
+```
+
+## 📂 Project Structure
+- Routes: routes/web.php
+- Controllers: app/Http/Controllers/
+- Models: app/Models/
+- Views: resources/views/
+- Database: database/migrations/ & database/seeders/
+- Public assets: public/
+
+## 🎨 Car Images
+Placeholder images are used from Unsplash.
+To add real images, place them in: public/cars/
+
+## 💡 Tips
+- All pages are fully responsive
+- GSAP animations trigger on scroll
+- Filters work in real-time
+- Bookings calculate price automatically
+- Flash messages show after form submissions
+
+## 📧 Need Help?
+Check PROJECT_SETUP.txt for detailed documentation.
